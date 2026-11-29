@@ -43,6 +43,7 @@ Le développeur humain utilise **Cursor** et déploie sur **Vercel**.
 
 | Couche          | Choix imposé                          |
 |-----------------|---------------------------------------|
+| Architecture    | **Monorepo obligatoire** (pour déploiement Vercel) |
 | Frontend        | React 18+ + TypeScript + Vite         |
 | Styling         | Tailwind CSS (mobile-first)           |
 | Backend         | Node.js + Express.js + TypeScript     |
@@ -50,8 +51,32 @@ Le développeur humain utilise **Cursor** et déploie sur **Vercel**.
 | Auth            | JWT (access + refresh tokens)         |
 | Validation      | Zod (côté backend et frontend)        |
 | État global     | React Query (TanStack Query) + Context API si besoin |
-| Déploiement     | Vercel (frontend)                     |
+| Déploiement     | Vercel (configuration monorepo)       |
 
+### Architecture Monorepo (impératif)
+
+Le projet **doit être impérativement structuré en monorepo**.  
+Cela permet un déploiement cohérent et simplifié sur Vercel (un seul dépôt, configuration `vercel.json`, workspaces).
+
+Structure attendue :
+
+```text
+lettybooks/                    # Racine du monorepo
+├── apps/
+│   ├── web/                   # Frontend (React + Vite + TypeScript)
+│   └── api/                   # Backend (Express + TypeScript)
+├── packages/                  # Code partagé (optionnel)
+├── package.json               # Workspaces (npm / pnpm / yarn)
+├── vercel.json
+├── README.md
+├── ChatGPT.md
+└── .gitignore
+```
+
+- Utiliser **npm workspaces**, **pnpm workspaces** ou **yarn workspaces**.
+- Le frontend se trouve dans `apps/web`.
+- Le backend se trouve dans `apps/api`.
+- Ne jamais proposer de structure multi-dépôts ou séparée.
 ---
 
 ## 3. Sécurité des tokens JWT (obligatoire)
@@ -122,13 +147,14 @@ Chaque phase commence uniquement après validation explicite du développeur.
 
 ### Phase 0 – Initialisation minimale (OBLIGATOIRE EN PREMIER)
 
-**Objectif :** Créer un projet le plus simple possible afin de pouvoir le déployer sur Vercel et vérifier que tout fonctionne.
+**Objectif :** Créer un projet **monorepo** le plus simple possible afin de pouvoir le déployer sur Vercel et vérifier que tout fonctionne.
 
 Contenu minimal attendu :
-- Frontend React + TypeScript + Vite (page d’accueil simple « LettyBooks »)
+- Structure **monorepo** (`apps/web` + `apps/api` + `package.json` workspaces)
+- Frontend React + TypeScript + Vite dans `apps/web` (page d’accueil simple « LettyBooks »)
+- Backend Express minimal dans `apps/api` (route health check par exemple)
 - Configuration Tailwind CSS de base
-- Structure de dossiers propre
-- Fichiers de configuration essentiels (`.gitignore`, `package.json`, etc.)
+- Fichiers de configuration essentiels (`.gitignore`, `package.json` racine, `vercel.json`)
 - Déploiement réussi sur Vercel (le site doit être accessible en ligne)
 
 **Branche recommandée :** `chore/initialisation`
@@ -294,6 +320,7 @@ Peux-tu valider le lancement de cette phase et le nom de la branche ci-dessus ?
 - **Toujours demander l’accord** avant de générer du code
 - **Toujours préciser la branche** GitHub proposée
 - Respecter strictement l’ordre des phases (Phase 0 en premier)
+- **Le projet doit être impérativement en monorepo** (structure `apps/web` + `apps/api`)
 - Ne jamais hardcoder de secrets (utiliser `.env`)
 - Toujours prévoir la gestion d’erreurs
 - Toujours penser mobile en premier

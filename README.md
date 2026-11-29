@@ -66,36 +66,45 @@ Inspirations principales :
 | Backend         | Node.js + Express.js + TypeScript    |
 | Base de données | MySQL                                |
 | Authentification| JWT sécurisé (Access 15min + Refresh Token) |
-| Déploiement     | Vercel (frontend) + backend à définir|
+| Architecture    | **Monorepo** (obligatoire)           |
+| Déploiement     | Vercel (monorepo)                    |
 | Versionning     | GitHub                               |
 | Éditeur         | Cursor                               |
 
 ---
 
-## 📁 Structure du projet (prévue)
+## 📁 Structure du projet (Monorepo obligatoire)
+
+Le projet **doit être impérativement en monorepo** pour un déploiement simplifié et cohérent sur Vercel.
 
 ```text
-lettybooks/
-├── frontend/                 # Application React (Vite + TypeScript)
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── types/
-│   │   └── styles/
-│   └── ...
-├── backend/                  # API Express + TypeScript
-│   ├── src/
-│   │   ├── routes/
-│   │   ├── controllers/
-│   │   ├── models/
-│   │   ├── middleware/
-│   │   └── utils/
-│   └── ...
-├── docs/                     # Documentation complémentaire
+lettybooks/                          # Racine du monorepo
+├── apps/
+│   ├── web/                         # Frontend React + TypeScript + Vite
+│   │   ├── src/
+│   │   │   ├── components/
+│   │   │   ├── pages/
+│   │   │   ├── hooks/
+│   │   │   ├── services/
+│   │   │   ├── types/
+│   │   │   └── styles/
+│   │   ├── package.json
+│   │   └── ...
+│   └── api/                         # Backend Node.js + Express + TypeScript
+│       ├── src/
+│       │   ├── routes/
+│       │   ├── controllers/
+│       │   ├── models/
+│       │   ├── middleware/
+│       │   └── utils/
+│       ├── package.json
+│       └── ...
+├── packages/                        # Code partagé (types, utils, etc.) - optionnel
+├── package.json                     # Workspace root (npm/pnpm/yarn workspaces)
+├── vercel.json                      # Configuration Vercel monorepo
+├── docs/
 ├── README.md
-├── ChatGPT.md                # Instructions pour l’assistant IA
+├── ChatGPT.md
 └── .gitignore
 ```
 
@@ -129,7 +138,7 @@ npm run dev
 
 ## 📅 Roadmap indicative
 
-1. **Phase 0** – Initialisation minimale + déploiement Vercel (vérification que tout fonctionne)
+1. **Phase 0** – Initialisation monorepo + déploiement Vercel (vérification que tout fonctionne)
 2. **Phase 1** – Authentification sécurisée (JWT Access + Refresh)
 3. **Phase 2** – Modèles de données & bibliothèque de base (ISBN / titre / auteur)
 4. **Phase 3** – Suivi de lecture (dates, notes, commentaires)
